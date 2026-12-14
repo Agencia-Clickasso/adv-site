@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { MetadataRoute } from "next"
 import { getAllPostSlugs, getSortedPostsData } from "@/lib/blog"
+import { PERGUNTAS } from "@/lib/perguntas"
 import { SEO } from "@/lib/seo"
 
 export const revalidate = 3600
@@ -95,6 +96,21 @@ export async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: areasPriorityMap[area],
   }))
 
+  const perguntasRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/perguntas`,
+      lastModified: getFileLastModified("app/perguntas/page.tsx"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...PERGUNTAS.map((pergunta) => ({
+      url: `${baseUrl}/perguntas/${pergunta.slug}`,
+      lastModified: new Date(`${pergunta.updatedAt}T12:00:00.000Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ]
+
   const postsPriorityMap: Record<
     string,
     { priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }
@@ -166,7 +182,7 @@ export async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   })
 
-  return [...staticRoutes, ...areasRoutes, ...blogPosts]
+  return [...staticRoutes, ...areasRoutes, ...perguntasRoutes, ...blogPosts]
 }
 
 export default sitemap

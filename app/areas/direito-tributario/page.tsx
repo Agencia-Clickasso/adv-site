@@ -109,6 +109,10 @@ export default function DireitoTributarioPage() {
       ]}
       relatedLinks={[
         {
+          label: "Perguntas frequentes sobre tributos e empresas",
+          href: "/perguntas",
+        },
+        {
           label: "Teses e oportunidades tributárias analisadas pelo escritório",
           href: "/teses-e-oportunidades-tributarias",
         },

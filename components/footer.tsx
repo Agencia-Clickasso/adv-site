@@ -104,6 +104,12 @@ export default function Footer() {
                   Blog jurídico
                 </Link>
                 <Link
+                  href="/perguntas"
+                  className="block transition hover:text-custom-text-secondary"
+                >
+                  Perguntas frequentes
+                </Link>
+                <Link
                   href="/#services"
                   className="block transition hover:text-custom-text-secondary"
                 >
