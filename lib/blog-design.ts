@@ -1,13 +1,19 @@
-import { Cormorant_Garamond, Manrope } from "next/font/google"
+import localFont from "next/font/local"
 
-export const blogSerif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+// Self-hosted variable fonts (latin subset, OFL) so the build never depends on
+// fetching fonts.googleapis.com — the hosted build failed intermittently there.
+export const blogSerif = localFont({
+  src: "./fonts/CormorantGaramond-Variable.woff2",
+  weight: "500 700",
+  style: "normal",
+  display: "swap",
 })
 
-export const blogSans = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+export const blogSans = localFont({
+  src: "./fonts/Manrope-Variable.woff2",
+  weight: "400 800",
+  style: "normal",
+  display: "swap",
 })
 
 export function formatBlogDate(date: string) {

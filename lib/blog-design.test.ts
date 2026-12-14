@@ -1,8 +1,7 @@
 import { beforeAll, describe, expect, it, vi } from "vitest"
 
-vi.mock("next/font/google", () => ({
-  Cormorant_Garamond: () => ({ className: "mock-serif" }),
-  Manrope: () => ({ className: "mock-sans" }),
+vi.mock("next/font/local", () => ({
+  default: () => ({ className: "mock-font" }),
 }))
 
 describe("formatBlogDate", () => {
