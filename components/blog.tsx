@@ -53,6 +53,16 @@ export default async function Blog() {
                 Consultoria tributária para empresas
                 <ArrowRight className="h-4 w-4" />
               </TrackedLink>
+              <TrackedLink
+                href="/perguntas"
+                ctaLabel="Perguntas frequentes sobre Direito Tributário"
+                ctaLocation="home_blog_perguntas"
+                trafficContext="content_hub"
+                className="inline-flex items-center gap-2 text-sm text-custom-text-primary transition hover:text-custom-text-secondary"
+              >
+                Perguntas frequentes sobre Direito Tributário
+                <ArrowRight className="h-4 w-4" />
+              </TrackedLink>
             </div>
 
             <div className="grid gap-5">
