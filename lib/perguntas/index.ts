@@ -1,8 +1,11 @@
 import { perguntasCobranca } from "./cobranca"
+import { perguntasCobrancaExecucao } from "./cobranca-execucao"
 import { perguntasContratar } from "./contratar"
+import { perguntasContratarEscolha } from "./contratar-escolha"
 import { perguntasCreditos } from "./creditos"
 import { perguntasLocal } from "./local"
 import { perguntasPlanejamento } from "./planejamento"
+import { perguntasPlanejamentoRevisao } from "./planejamento-revisao"
 import { perguntasPrevencao } from "./prevencao"
 import type { Pergunta, PerguntaTheme, PerguntaThemeDefinition } from "./types"
 
@@ -58,8 +61,11 @@ export const PERGUNTA_THEMES: PerguntaThemeDefinition[] = [
 
 export const PERGUNTAS: Pergunta[] = [
   ...perguntasContratar,
+  ...perguntasContratarEscolha,
   ...perguntasCobranca,
+  ...perguntasCobrancaExecucao,
   ...perguntasPlanejamento,
+  ...perguntasPlanejamentoRevisao,
   ...perguntasCreditos,
   ...perguntasPrevencao,
   ...perguntasLocal,
