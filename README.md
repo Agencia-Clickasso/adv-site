@@ -111,3 +111,5 @@ docs/seo/       plano de cluster e rotina operacional
 ## Convenções
 
 Prettier sem ponto e vírgula, aspas duplas, 100 colunas. Arquivos curtos e funções pequenas. Testes novos em Vitest; o pre-commit roda lint-staged e a suíte.
+
+Regras para agentes de código (comandos, invariantes e armadilhas): `AGENTS.md`.

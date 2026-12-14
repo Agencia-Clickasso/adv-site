@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, ChevronRight, MessageCircle } from "lucide-react"
 import JsonLd from "@/components/seo/json-ld"
+import PerguntasBreadcrumb from "@/components/perguntas/perguntas-breadcrumb"
+import PerguntasThemeGroup from "@/components/perguntas/perguntas-theme-group"
 import TrackedLink from "@/components/tracked-link"
 import { Button } from "@/components/ui/button"
 import { blogSerif } from "@/lib/blog-design"
@@ -37,6 +39,22 @@ const itemListSchema = {
   })),
 }
 
+const relatedLinks = [
+  {
+    label: "Direito Tributário para empresas e profissionais",
+    href: "/areas/direito-tributario",
+  },
+  {
+    label: "Teses e oportunidades tributárias analisadas pelo escritório",
+    href: "/teses-e-oportunidades-tributarias",
+  },
+  {
+    label: "Advogada tributarista em São Bernardo do Campo e no ABC",
+    href: "/advogada-tributarista-sao-bernardo-do-campo",
+  },
+  { label: "Blog jurídico", href: "/blog" },
+]
+
 export default function PerguntasPage() {
   const whatsappUrl = buildWhatsAppUrl(
     "Olá, vim pelo site e tenho uma dúvida sobre Direito Tributário."
@@ -51,24 +69,9 @@ export default function PerguntasPage() {
       </div>
 
       <div className="relative pt-24 sm:pt-28">
-        <nav
-          aria-label="Você está aqui"
-          className="container mx-auto px-4 pb-4 text-xs text-custom-text-primary/70 sm:px-6 lg:px-8"
-        >
-          <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5">
-            <li>
-              <Link href="/" className="transition hover:text-custom-text-secondary">
-                Início
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRight className="h-3 w-3" />
-            </li>
-            <li aria-current="page" className="text-custom-text-primary">
-              Perguntas frequentes
-            </li>
-          </ol>
-        </nav>
+        <PerguntasBreadcrumb
+          items={[{ label: "Início", href: "/" }, { label: "Perguntas frequentes" }]}
+        />
 
         <section className="pb-10">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -123,50 +126,13 @@ export default function PerguntasPage() {
           </div>
         </section>
 
-        {PERGUNTA_THEMES.map((theme) => {
-          const perguntas = getPerguntasByTheme(theme.id)
-
-          if (perguntas.length === 0) return null
-
-          return (
-            <section key={theme.id} className="py-6">
-              <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="mx-auto max-w-6xl">
-                  <div className="rounded-[1.8rem] border border-custom-text-primary/12 bg-black/12 p-6 sm:p-8">
-                    <h2
-                      className={`${blogSerif.className} text-3xl leading-tight text-custom-text-secondary sm:text-4xl`}
-                    >
-                      {theme.label}
-                    </h2>
-                    <p className="mt-3 max-w-3xl text-sm leading-7 text-custom-text-primary/72">
-                      {theme.description}
-                    </p>
-                    <ul className="mt-6 grid gap-3 md:grid-cols-2">
-                      {perguntas.map((pergunta) => (
-                        <li key={pergunta.slug}>
-                          <Link
-                            href={`/perguntas/${pergunta.slug}`}
-                            className="group flex items-start gap-3 rounded-[1.2rem] border border-custom-text-primary/12 bg-white/5 p-4 transition hover:border-custom-text-primary/35 hover:bg-white/10"
-                          >
-                            <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-custom-text-primary" />
-                            <span>
-                              <span className="block text-sm font-medium leading-6 text-custom-text-secondary">
-                                {pergunta.question}
-                              </span>
-                              <span className="mt-1 block text-xs leading-6 text-custom-text-primary/60">
-                                {pergunta.answer}
-                              </span>
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
-          )
-        })}
+        {PERGUNTA_THEMES.map((theme) => (
+          <PerguntasThemeGroup
+            key={theme.id}
+            theme={theme}
+            perguntas={getPerguntasByTheme(theme.id)}
+          />
+        ))}
 
         <section className="py-10">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -175,21 +141,7 @@ export default function PerguntasPage() {
                 Conteúdo relacionado
               </p>
               <ul className="mt-5 grid gap-3 md:grid-cols-2">
-                {[
-                  {
-                    label: "Direito Tributário para empresas e profissionais",
-                    href: "/areas/direito-tributario",
-                  },
-                  {
-                    label: "Teses e oportunidades tributárias analisadas pelo escritório",
-                    href: "/teses-e-oportunidades-tributarias",
-                  },
-                  {
-                    label: "Advogada tributarista em São Bernardo do Campo e no ABC",
-                    href: "/advogada-tributarista-sao-bernardo-do-campo",
-                  },
-                  { label: "Blog jurídico", href: "/blog" },
-                ].map((item) => (
+                {relatedLinks.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
