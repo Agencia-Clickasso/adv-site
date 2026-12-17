@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { blogOgImagePath } from "@/lib/og-preview"
 
 const address = {
   streetAddress: "Rua José Versolato, nº 111, BL B - 11° andar – Cj. 1101",
@@ -96,6 +97,15 @@ export function createBlogPostMetadata(input: {
   path: string
 }): Metadata {
   const url = canonicalUrl(input.path)
+  const imagePath = blogOgImagePath(input.path)
+  const images = [
+    {
+      url: imagePath,
+      width: 1200,
+      height: 630,
+      alt: input.title,
+    },
+  ]
 
   return {
     title: input.title,
@@ -110,13 +120,13 @@ export function createBlogPostMetadata(input: {
       title: input.title,
       description: input.description,
       url,
-      images: [...defaultOgImages],
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title: input.title,
       description: input.description,
-      images: [SEO.ogImagePath],
+      images: [imagePath],
     },
   }
 }
