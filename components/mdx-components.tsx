@@ -1,5 +1,8 @@
 import { MDXComponents } from "mdx/types"
-import { ReactNode } from "react"
+import Image from "next/image"
+import { ImgHTMLAttributes, ReactNode } from "react"
+import { CnpjSlide } from "@/components/blog/cnpj-tecnico-slides"
+import { SimplesHibridoSlide } from "@/components/blog/simples-hibrido-slides"
 import { blogSerif } from "@/lib/blog-design"
 
 const headingClass = blogSerif.className
@@ -78,6 +81,24 @@ const components: MDXComponents = {
   em: ({ children }: { children: ReactNode }) => (
     <em className="italic text-slate-700">{children}</em>
   ),
+  figure: ({ children }: { children: ReactNode }) => (
+    <figure className="my-8 flex justify-center">{children}</figure>
+  ),
+  img: ({ src, alt, className }: ImgHTMLAttributes<HTMLImageElement>) => {
+    if (typeof src !== "string" || src.length === 0) return null
+
+    return (
+      <Image
+        src={src}
+        alt={alt ?? ""}
+        width={1080}
+        height={1920}
+        className={`h-auto w-full max-w-sm rounded-[1.5rem] border border-[#ead8c0] shadow-[0_18px_45px_rgba(15,23,42,0.12)] ${className ?? ""}`}
+      />
+    )
+  },
+  CnpjSlide,
+  SimplesHibridoSlide,
   hr: () => <hr className="my-10 border-t border-[#d7c0a1]" />,
   table: ({ children }: { children: ReactNode }) => (
     <div className="my-8 overflow-x-auto rounded-[1.5rem] border border-[#dcc3a4]">

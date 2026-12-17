@@ -18,6 +18,8 @@ export interface BlogPost {
 }
 
 export const PRIORITY_POST_SLUGS = [
+  "simples-nacional-hibrido-reforma-tributaria-ibs-cbs",
+  "cnpj-tecnico-quem-precisa-se-cadastrar-e-quem-esta-dispensado",
   "planejamento-tributario-para-empresas-como-reduzir-riscos",
   "defesa-em-execucao-fiscal-estrategias-para-empresas",
   "consultoria-fiscal-para-empresas-quando-contratar-e-quais-problemas-evita",

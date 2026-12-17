@@ -78,15 +78,27 @@ describe("createPageMetadata", () => {
 })
 
 describe("createBlogPostMetadata", () => {
-  it("usa open graph do tipo article e mantém a imagem de preview", () => {
+  it("usa open graph do tipo article e a imagem de preview do próprio artigo", () => {
     const meta = createBlogPostMetadata({
-      title: "Post",
-      description: "Descrição",
-      path: "/blog/post",
+      title: "Simples Nacional Híbrido",
+      description: "Prazo 20/12/2026",
+      path: "/blog/simples-nacional-hibrido-reforma-tributaria-ibs-cbs",
     })
+    const ogPath = "/blog/simples-nacional-hibrido-reforma-tributaria-ibs-cbs/opengraph-image"
 
     expect(meta.openGraph).toMatchObject({ type: "article" })
-    expect(meta.twitter?.images).toEqual([SEO.ogImagePath])
+    expect(meta.openGraph?.images).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          url: ogPath,
+          width: 1200,
+          height: 630,
+          alt: "Simples Nacional Híbrido",
+        }),
+      ])
+    )
+    expect(meta.twitter?.images).toEqual([ogPath])
+    expect(meta.twitter?.images).not.toEqual([SEO.ogImagePath])
   })
 })
 

@@ -127,6 +127,14 @@ export async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       changeFrequency: "monthly",
     },
+    "simples-nacional-hibrido-reforma-tributaria-ibs-cbs": {
+      priority: 0.82,
+      changeFrequency: "monthly",
+    },
+    "cnpj-tecnico-quem-precisa-se-cadastrar-e-quem-esta-dispensado": {
+      priority: 0.82,
+      changeFrequency: "monthly",
+    },
     "imposto-de-renda-pessoa-fisica-2026-erros-silenciosos-e-oportunidades-tributarias": {
       priority: 0.79,
       changeFrequency: "monthly",
